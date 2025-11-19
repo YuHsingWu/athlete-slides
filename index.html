@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>從泳池到外商：體育人的職場優勢</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft JhengHei', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        .slides-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .slide {
+            min-width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            color: white;
+        }
+
+        .slide h1 {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease;
+        }
+
+        .slide h2 {
+            font-size: 3rem;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .slide p {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 2rem;
+            opacity: 0.9;
+            margin-top: 20px;
+        }
+
+        .author {
+            font-size: 1.4rem;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+
+        .cards-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1400px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            min-width: 350px;
+            max-width: 400px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .card p {
+            font-size: 1.3rem;
+            line-height: 1.6;
+        }
+
+        .list-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px 35px;
+            margin: 15px 0;
+            border-radius: 15px;
+            font-size: 1.6rem;
+            backdrop-filter: blur(10px);
+            animation: slideInLeft 0.8s ease;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .list-item::before {
+            content: '✓';
+            background: #4CAF50;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .column {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            animation: fadeIn 1s ease;
+        }
+
+        .column h3 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #FFD700;
+        }
+
+        .column p {
+            font-size: 1.8rem;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(1.1);
+        }
+
+        .dots {
+            display: flex;
+            gap: 10px;
+            margin: 0 20px;
+            align-items: center;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: white;
+            width: 30px;
+            border-radius: 10px;
+        }
+
+        .quote {
+            font-size: 2.5rem;
+            font-style: italic;
+            text-align: center;
+            max-width: 900px;
+            line-height: 1.8;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border-left: 5px solid #FFD700;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .emoji {
+            font-size: 3rem;
+        }
+
+        .highlight {
+            color: #FFD700;
+            font-weight: bold;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="slides-container" id="slidesContainer">
+        <!-- Slide 1: Title -->
+        <div class="slide">
+            <div class="emoji">🏊‍♂️ → 💼</div>
+            <h1>從泳池到外商</h1>
+            <p class="subtitle">體育教會了我熱情</p>
+            <p class="author">分享人：吳昱興 | 美商凱德諾斯軟體研發工程師</p>
+        </div>
+
+        <!-- Slide 2: Athletic Training Benefits -->
+        <div class="slide">
+            <h2>💪 體育訓練給我的能力</h2>
+            <div style="max-width: 1200px; width: 100%;">
+                <div class="list-item" style="animation-delay: 0.2s;">
+                    <span><span class="emoji" style="font-size: 2rem;">⏱️</span> <span class="highlight">紀律與時間管理</span><br>
+                    訓練與課業如何兼顧？有紀律的訓練讓我學會如何安排時間，知道什麼時候該做什麼事</span>
+                </div>
+                <div class="list-item" style="animation-delay: 0.4s;">
+                    <span><span class="emoji" style="font-size: 2rem;">🏆</span> <span class="highlight">面對壓力與失敗</span><br>
+                    比賽經驗轉化為學習韌性。輸了比賽不是世界末日，重要的是從失敗中學到什麼，然後繼續努力</span>
+                </div>
+                <div class="list-item" style="animation-delay: 0.6s;">
+                    <span><span class="emoji" style="font-size: 2rem;">👥</span> <span class="highlight">團隊合作與自我要求</span><br>
+                    這些能力在職場非常吃香。接力賽掉棒了怎麼辦？團隊一起檢討、一起進步，這就是職場最需要的態度</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Why IT -->
+        <div class="slide">
+            <h2>🤔 為什麼選擇資訊工程？</h2>
+            <div style="max-width: 1000px;">
+                <div class="list-item">
+                    <span><span class="highlight">興趣</span>是探索的起點 - 小時候愛玩電腦遊戲，想知道遊戲怎麼做出來的</span>
+                </div>
+                <div class="list-item">
+                    <span><span class="highlight">資料搜集</span>了解產業未來 - 查了很多資料，發現科技業很適合自己</span>
+                </div>
+                <div class="list-item">
+                    <span><span class="highlight">師長建議</span>尋求專業的指引 - 請教學長姐和老師，確認自己的方向</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Career Path -->
+        <div class="slide">
+            <h2>🚀 進入職場</h2>
+            <p style="font-size: 2rem; margin-bottom: 30px;">華碩 (ASUS) → 美商凱德諾斯 (Cadence)</p>
+            <div style="max-width: 1200px; width: 100%;">
+                <div class="list-item" style="animation-delay: 0.2s;">
+                    <span><span class="emoji" style="font-size: 2rem;">🎓</span> <span class="highlight">專業是你的基礎</span><br>
+                    累積實務經驗，創造機會。就像你練游泳要先學會換氣，工作也要先把基本功練好</span>
+                </div>
+                <div class="list-item" style="animation-delay: 0.4s;">
+                    <span><span class="emoji" style="font-size: 2rem;">💬</span> <span class="highlight">表達是你的放大器</span><br>
+                    會做還要會說。你可以游得很快，但如果不會講解技巧，就無法當教練。職場也一樣，要學會表達</span>
+                </div>
+                <div class="list-item" style="animation-delay: 0.6s;">
+                    <span><span class="emoji" style="font-size: 2rem;">🌍</span> <span class="highlight">英文是你的任意門</span><br>
+                    打開國際機會的鑰匙。外商公司用英文開會、寫信，英文好的話，工作機會多很多</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Mindset -->
+        <div class="slide">
+            <h2>💡 心路歷程與建議</h2>
+            <div style="display: flex; gap: 60px; max-width: 1400px; justify-content: center; align-items: center;">
+                <div style="background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px); padding: 50px 60px; border-radius: 20px; flex: 1; max-width: 600px;">
+                    <h3 style="font-size: 2rem; margin-bottom: 30px; color: #FFD700;">🎯 追求卓越</h3>
+                    <p style="font-size: 1.8rem; font-style: italic; line-height: 1.8;">「不是做完，而是做出比昨天更好的。」</p>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px); padding: 50px 60px; border-radius: 20px; flex: 1; max-width: 600px;">
+                    <h3 style="font-size: 2rem; margin-bottom: 30px; color: #FFD700;">❓ 勇於提問</h3>
+                    <p style="font-size: 1.8rem; font-style: italic; line-height: 1.8;">「看不懂是正常，勇於提問才重要。」</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Key Message -->
+        <div class="slide">
+            <h2>🎯 給學弟妹的話</h2>
+            <div class="quote">
+                「只要你心中存有目標，<br>努力將是達成目標唯一的路」
+            </div>
+            <div style="margin-top: 60px;">
+                <p style="font-size: 2rem;">✨ 體育背景不是限制，而是你的<span class="highlight">獨特優勢</span></p>
+                <p style="font-size: 1.6rem; margin-top: 20px;">你們已經比別人更懂得堅持、更懂得團隊合作</p>
+                <p style="font-size: 1.6rem;">現在只需要找到方向，然後全力以赴！</p>
+            </div>
+        </div>
+
+        <!-- Slide 7: Q&A -->
+        <div class="slide">
+            <h1 style="font-size: 6rem;">Q & A</h1>
+            <p class="subtitle" style="font-size: 2.5rem; margin-top: 18px;">有任何問題歡迎發問 🙋‍♂️</p>
+            <div style="margin-top: 40px; font-size: 1.5rem;">
+                <p>📧 歡迎聯繫交流</p>
+            </div>
+            <div style="margin-top: 24px; background: white; padding: 20px; border-radius: 20px; display: inline-block;">
+                <img src="assets/qr-code.png" alt="QR Code" style="width: 200px; height: 200px; display: block;">
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" onclick="prevSlide()">← 上一頁</button>
+        <div class="dots" id="dots"></div>
+        <button class="nav-btn" onclick="nextSlide()">下一頁 →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const dotsContainer = document.getElementById('dots');
+
+        // Create dots
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'dot';
+            if (i === 0) dot.classList.add('active');
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        }
+
+        function updateSlides() {
+            const container = document.getElementById('slidesContainer');
+            container.style.transform = `translateX(-${currentSlide * 100}vw)`;
+            
+            // Update dots
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlides();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlides();
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlides();
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // Touch navigation for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 50) nextSlide();
+            if (touchEndX - touchStartX > 50) prevSlide();
+        });
+    </script>
+</body>
+</html>
